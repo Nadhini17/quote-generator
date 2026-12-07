@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><title>Quote Generator</title>
+<style>body{font-family:Arial;text-align:center;background:#f0f2f5} .box{background:white;margin:20px auto;padding:20px;width:70%;border-radius:10px;box-shadow:0 0 10px #ccc} button{padding:10px 20px;background:#6a5acd;color:white;border:none;border-radius:5px;cursor:pointer}</style>
+</head><body>
+<h1>✨ Quote Generator ✨</h1>
+<div class="box">
+{% if quote %}<h2>"{{ quote.text }}"</h2><p>- {{ quote.author }}</p>
+{% elif message %}<p>{{ message }}</p>{% endif %}
+<button onclick="location.reload()">New Quote</button>
+{% if message %}<p style="color:red">{{ message }}</p>{% endif %}
+</div>
+<h3>History - Last 10</h3>
+{% for q,a,t in history %}<div class="box"><p>"{{ q }}" - {{ a }}</p><small>{{ t }}</small></div>{% endfor %}
+</body></html>
